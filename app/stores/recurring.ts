@@ -94,11 +94,7 @@ export const useRecurringStore = defineStore('recurring', () => {
   const byId = computed(() => new Map(items.value.map((i) => [i.id, i])))
 
   function message(e: unknown): string {
-    if (typeof e === 'object' && e && 'statusMessage' in e) {
-      const m = (e as { statusMessage?: unknown }).statusMessage
-      if (typeof m === 'string') return m
-    }
-    return e instanceof Error ? e.message : 'Something went wrong'
+    return apiErrorText(e)
   }
 
   function remember(e: unknown) {

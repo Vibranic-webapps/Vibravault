@@ -46,8 +46,8 @@ async function createKey() {
     const res = await $fetch<{ raw: string }>('/api/import-tokens', { method: 'POST', body: { name: deviceName.value } })
     created.value = res.raw
     await refresh()
-  } catch {
-    toast(t('drawer.couldNotSave'), 'bad')
+  } catch (e: unknown) {
+    toast(apiErrorText(e, t('drawer.couldNotSave')), 'bad')
   } finally {
     busy.value = false
   }

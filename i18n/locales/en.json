@@ -389,7 +389,20 @@
     "amountExample": "Matches {name} of exactly {amount}; other amounts keep their own name.",
     "save": "Save rule"
   },
+  "errors": {
+    "session": "You've been logged out. Log in again to save.",
+    "offline": "No connection. Check your internet and try again.",
+    "forbidden": "You're not allowed to do that.",
+    "notFound": "That no longer exists. Refresh and try again.",
+    "conflict": "That clashes with something that already exists.",
+    "invalid": "Some of what you entered isn't valid.",
+    "tooLarge": "That's too big to save.",
+    "rateLimit": "Too many tries. Wait a moment and try again.",
+    "server": "Something went wrong on our side. Try again in a moment.",
+    "unknown": "Something went wrong. Try again."
+  },
   "auth": {
+    "sessionExpired": "Your session ran out. Log in again to keep going.",
     "email": "Email",
     "password": "Password",
     "loginTitle": "Welcome back",

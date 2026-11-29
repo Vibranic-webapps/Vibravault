@@ -34,7 +34,7 @@ async function save() {
   } catch (e: unknown) {
     const statusCode = (e as { statusCode?: number }).statusCode
     if (statusCode === 403 && serverMessage(e) === DEMO_REFUSAL) error.value = t('you.demoLocked')
-    else error.value = statusCode === 403 ? t('you.pwWrong') : t('drawer.couldNotSave')
+    else error.value = statusCode === 403 ? t('you.pwWrong') : apiErrorText(e, t('drawer.couldNotSave'))
   } finally {
     busy.value = false
   }
