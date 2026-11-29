@@ -73,7 +73,7 @@ async function saveName() {
       name.value = user.value?.name ?? ''
       toast(t('you.demoLocked'), 'bad')
     } else {
-      toast(t('drawer.couldNotSave'), 'bad')
+      toast(apiErrorText(e, t('drawer.couldNotSave')), 'bad')
     }
   } finally {
     savingName = false

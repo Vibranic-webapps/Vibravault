@@ -76,8 +76,8 @@ async function confirm() {
     // All three at once, not one after another: every refetch is a round
     // trip to the database, and Home should update as soon as possible.
     await Promise.all([refresh(), txStore.fetchMonth(), refreshNuxtData('dashboard')])
-  } catch {
-    toast(t('drawer.couldNotSave'), 'bad')
+  } catch (e: unknown) {
+    toast(apiErrorText(e, t('drawer.couldNotSave')), 'bad')
   } finally {
     busy.value = false
   }

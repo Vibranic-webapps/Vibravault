@@ -42,11 +42,7 @@ export const useInsightsStore = defineStore('insights', () => {
   let seq = 0
 
   function message(e: unknown): string {
-    if (typeof e === 'object' && e && 'statusMessage' in e) {
-      const m = (e as { statusMessage?: unknown }).statusMessage
-      if (typeof m === 'string') return m
-    }
-    return e instanceof Error ? e.message : 'Something went wrong'
+    return apiErrorText(e)
   }
 
   /** The list endpoint's query for the same period: a month key, or an inclusive day range. */

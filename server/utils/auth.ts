@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs'
 import { createHash, randomBytes } from 'node:crypto'
 import type { H3Event } from 'h3'
 import { prisma } from './prisma'
+import { renewedExpiry } from './sessionRenewal'
 
 // Ported from VibraFlow (lib/auth/*), adapted from Next.js `cookies()` to h3's
 // event-based cookie helpers.
@@ -84,7 +85,33 @@ export async function readSession(event: H3Event): Promise<{ userId: string } | 
     return null
   }
 
+  await renewIfDue(event, rawToken, session)
+
   return { userId: session.userId }
+}
+
+/** Sliding session: push a remembered login's expiry forward (DB row and
+ *  cookie together) so someone who uses the app is not logged out on day 30.
+ *  Best effort: a failure here must never fail the request itself. */
+async function renewIfDue(
+  event: H3Event,
+  rawToken: string,
+  session: { id: string; createdAt: Date; expiresAt: Date },
+): Promise<void> {
+  const next = renewedExpiry(session)
+  if (!next) return
+  try {
+    await prisma.session.update({ where: { id: session.id }, data: { expiresAt: next } })
+    setCookie(event, SESSION_COOKIE, rawToken, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      expires: next,
+    })
+  } catch {
+    // Keep the old expiry; the next request tries again.
+  }
 }
 
 /** For protected API routes: the userId, or a 401. */

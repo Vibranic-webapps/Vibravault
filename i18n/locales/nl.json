@@ -389,7 +389,20 @@
     "amountExample": "Geldt voor {name} van precies {amount}; andere bedragen houden hun eigen naam.",
     "save": "Regel bewaren"
   },
+  "errors": {
+    "session": "Je bent uitgelogd. Log opnieuw in om op te slaan.",
+    "offline": "Geen verbinding. Controleer je internet en probeer opnieuw.",
+    "forbidden": "Dat mag je niet doen.",
+    "notFound": "Dat bestaat niet meer. Vernieuw en probeer opnieuw.",
+    "conflict": "Dat botst met iets dat al bestaat.",
+    "invalid": "Iets van wat je invulde klopt niet.",
+    "tooLarge": "Dat is te groot om op te slaan.",
+    "rateLimit": "Te veel pogingen. Wacht even en probeer opnieuw.",
+    "server": "Er ging iets mis aan onze kant. Probeer zo opnieuw.",
+    "unknown": "Er ging iets mis. Probeer opnieuw."
+  },
   "auth": {
+    "sessionExpired": "Je sessie is verlopen. Log opnieuw in om verder te gaan.",
     "email": "E-mailadres",
     "password": "Wachtwoord",
     "loginTitle": "Welkom terug",

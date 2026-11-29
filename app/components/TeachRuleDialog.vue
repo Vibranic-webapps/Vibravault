@@ -91,7 +91,7 @@ async function save() {
       : {}),
   })
   saving.value = false
-  if (n === null) { error.value = t('drawer.couldNotSave'); return }
+  if (n === null) { error.value = rules.error ?? t('drawer.couldNotSave'); return }
   emit('saved', n)
 }
 </script>

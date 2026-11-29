@@ -54,11 +54,7 @@ export const useCategoriesStore = defineStore('categories', () => {
   // Actions
   function message(e: unknown): string {
     errorStatus.value = (e as { statusCode?: number } | null)?.statusCode ?? null
-    if (typeof e === 'object' && e && 'statusMessage' in e) {
-      const m = (e as { statusMessage?: unknown }).statusMessage
-      if (typeof m === 'string') return m
-    }
-    return e instanceof Error ? e.message : 'Something went wrong'
+    return apiErrorText(e)
   }
 
   async function fetchAll(force = false) {

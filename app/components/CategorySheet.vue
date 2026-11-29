@@ -65,7 +65,7 @@ async function save() {
   const ok = props.category ? await store.update(props.category.id, input) : await store.create(input)
   saving.value = false
   if (!ok) {
-    error.value = store.errorStatus === 409 ? t('cats.duplicate') : t('drawer.couldNotSave')
+    error.value = store.errorStatus === 409 ? t('cats.duplicate') : store.error ?? t('drawer.couldNotSave')
     return
   }
   toast(props.category ? t('toast.saved') : t('cats.created'))
@@ -79,7 +79,7 @@ async function remove() {
     toast(t('cats.deleted'))
     emit('close')
   } else {
-    error.value = t('drawer.couldNotSave')
+    error.value = store.error ?? t('drawer.couldNotSave')
   }
 }
 </script>

@@ -164,7 +164,7 @@ async function commit(body: Record<string, unknown>) {
   const updated = await txStore.patch(t.value.id, body)
   saving.value = false
   if (!updated) {
-    fieldError.value = tr('drawer.couldNotSave')
+    fieldError.value = txStore.error ?? tr('drawer.couldNotSave')
     return false
   }
   field.value = null
